@@ -75,6 +75,20 @@ python3 litecrawl.py bench --pages 933 --workers 16
 
 > **Honest note:** `litecrawl.py` intentionally skips JavaScript execution, CSS layout, and screenshots to keep RAM near ~1 MB for static HTML crawling. For JS-rendered apps, screenshots, media, calls, voice changing, and virtual camera, use the full `SimpleBrowser` desktop app (`browser.py`).
 
+### Honest Comparison: Simple Browser vs. `blood-browser`
+
+Different tools built for different jobs — comparison based on our measured `benchmark.py` results and `blood-browser`'s published [README](https://github.com/context-dot-dev/blood-browser):
+
+| Category | Simple Browser (`main`) | `blood-browser` (published README) |
+| :--- | :--- | :--- |
+| **Static HTML crawl (933 pages, no JS)** | **`2.80 s`** wall · **`1.04 MB`** peak traced RAM · `2.32 s` CPU (`litecrawl.py`) | `3.8 s` wall · `29 MB` RAM · **`1.3 s`** CPU *(runs its own JS engine)* |
+| **JS-capable headless crawling** | Uses Chromium (`browser.py`, heavier) | **Yes** — built for it, 26 MB single binary |
+| **Windows desktop app / GUI** | **Yes** (PyQt6 + QtWebEngine) | **No** (Linux & Apple-silicon macOS; WSL/Docker on Windows) |
+| **Audio, video, Discord / Meet / Teams calls** | **Yes** + zero-install voice changer & virtual camera | **No** (*"Audio and video don't play"*) |
+| **Ad / tracker shields & privacy mode** | **Built in** (122k-rule engine, `0.00224 ms/req`) | Not its purpose |
+| **Themes & customization** | **41 themes** + custom icon system | Headless CLI only |
+| **CDP / WebDriver / Playwright / MCP** | Not included | **Built in** |
+
 Reproduce all benchmarks anytime:
 
 ```bash
