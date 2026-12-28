@@ -1,0 +1,41 @@
+{
+  "name": "Sakura Dawn",
+  "author": "Simple Browser (original artwork)",
+  "mode": "light",
+  "colors": {
+    "window": "#fff4f7",
+    "surface": "#ffffff",
+    "input": "#ffffff",
+    "text": "#4a2c3a",
+    "muted": "#9b7385",
+    "accent": "#e0527f",
+    "accent_text": "#ffffff",
+    "border": "#f1c9d6",
+    "link": "#c0305f",
+    "toolbar": "#ffe8ef",
+    "tab_active": "#ffffff",
+    "tab_inactive": "#ffd9e5",
+    "selection": "#f7bfd1",
+    "danger": "#d93a49"
+  },
+  "radius": 8,
+  "wallpaper": "wallpaper.jpg",
+  "wallpaper_dim": 0.0,
+  "logo": "logo.svg",
+  "icons": {
+    "back": "icons/back.svg",
+    "forward": "icons/forward.svg",
+    "reload": "icons/reload.svg",
+    "home": "icons/home.svg",
+    "star": "icons/star.svg",
+    "star_on": "icons/star_on.svg",
+    "downloads": "icons/downloads.svg",
+    "new_tab": "icons/new_tab.svg"
+  },
+  "start_page": {
+    "title": "Sakura Dawn",
+    "subtitle": "A soft start to the day",
+    "show_clock": true
+  },
+  "dark_web": "off"
+}

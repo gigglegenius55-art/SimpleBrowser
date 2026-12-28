@@ -1,0 +1,33 @@
+{
+  "name": "Solarized Dark",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#002b36",
+    "surface": "#073642",
+    "input": "#073642",
+    "text": "#93a1a1",
+    "muted": "#657b83",
+    "accent": "#2aa198",
+    "accent_text": "#002b36",
+    "border": "#0f4a58",
+    "link": "#5fb8b2",
+    "toolbar": "#073642",
+    "tab_active": "#073642",
+    "tab_inactive": "#002b36",
+    "selection": "#176c6c",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 5,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Solarized Dark"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Nord",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#2e3440",
+    "surface": "#3b4252",
+    "input": "#434c5e",
+    "text": "#eceff4",
+    "muted": "#a3adbf",
+    "accent": "#88c0d0",
+    "accent_text": "#2e3440",
+    "border": "#4c566a",
+    "link": "#a6d0dc",
+    "toolbar": "#3b4252",
+    "tab_active": "#434c5e",
+    "tab_inactive": "#2e3440",
+    "selection": "#60818f",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Nord"
+  }
+}

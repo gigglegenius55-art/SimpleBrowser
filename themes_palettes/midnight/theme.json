@@ -1,0 +1,33 @@
+{
+  "name": "Midnight OLED",
+  "author": "Simple Browser",
+  "group": "Standard",
+  "mode": "dark",
+  "colors": {
+    "window": "#000000",
+    "surface": "#0a0a0c",
+    "input": "#131316",
+    "text": "#ececf1",
+    "muted": "#8a8a96",
+    "accent": "#8b5cf6",
+    "accent_text": "#ffffff",
+    "border": "#24242b",
+    "link": "#a885f8",
+    "toolbar": "#0a0a0c",
+    "tab_active": "#131316",
+    "tab_inactive": "#000000",
+    "selection": "#4c3387",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 10,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Midnight OLED"
+  }
+}

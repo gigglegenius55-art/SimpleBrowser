@@ -1,0 +1,33 @@
+{
+  "name": "One Dark Pro",
+  "author": "Simple Browser",
+  "group": "Standard",
+  "mode": "dark",
+  "colors": {
+    "window": "#21252b",
+    "surface": "#282c34",
+    "input": "#1b1d23",
+    "text": "#abb2bf",
+    "muted": "#7f848e",
+    "accent": "#61afef",
+    "accent_text": "#1b1d23",
+    "border": "#3e4451",
+    "link": "#88c3f3",
+    "toolbar": "#282c34",
+    "tab_active": "#1b1d23",
+    "tab_inactive": "#21252b",
+    "selection": "#447197",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "One Dark Pro"
+  }
+}

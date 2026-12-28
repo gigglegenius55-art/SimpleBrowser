@@ -1,0 +1,39 @@
+{
+  "_help": "Copy this whole folder, rename it (for example my-theme), edit the values, then use Themes > Reload themes. Lines starting with _ are ignored.",
+  "name": "My Theme",
+  "author": "Your name",
+
+  "_mode": "dark or light - decides the colours that you do not set yourself",
+  "mode": "dark",
+
+  "_colors": "Every colour is optional. Use #rrggbb. window=background, surface=panels/menus, input=text boxes, text, muted=quiet text, accent=highlights/buttons, accent_text=text on accent, border, link, toolbar, tab_active, tab_inactive, selection, danger",
+  "colors": {
+    "window": "#101820",
+    "surface": "#182430",
+    "text": "#eef3f7",
+    "accent": "#ff6b3d",
+    "accent_text": "#ffffff"
+  },
+
+  "font": { "family": "Segoe UI", "size": 10 },
+  "radius": 8,
+
+  "_wallpaper": "A picture in this folder for the start screen (jpg/png). wallpaper_dim darkens it: 0 = not at all, 0.9 = very dark",
+  "wallpaper": "wallpaper.jpg",
+  "wallpaper_dim": 0.3,
+
+  "_logo": "Window icon (svg or png). Optional.",
+  "logo": "logo.svg",
+
+  "_icons": "Toolbar icons (svg or png) inside this folder. Allowed names: back forward reload home star star_on downloads new_tab. Leave out the ones you do not want to change.",
+  "icons": {
+    "back": "icons/back.svg",
+    "forward": "icons/forward.svg"
+  },
+
+  "_qss": "Optional: your own interface styling (Qt style sheet). You can use @accent, @window, @surface, @text ... as colours.",
+  "qss": "style.qss",
+
+  "start_page": { "title": "My Theme", "subtitle": "A line under the title", "greeting": "", "show_clock": true },
+  "dark_web": "off"
+}

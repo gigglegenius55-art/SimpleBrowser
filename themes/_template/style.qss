@@ -1,0 +1,4 @@
+/* Your own interface styling. Colours from theme.json are available as @window, @surface, @text, @accent ...
+   Example: make the address bar fully round and give the active tab a thicker accent line. */
+QLineEdit { border-radius: 14px; }
+QTabBar::tab:selected { border-bottom: 3px solid @accent; }

@@ -1,0 +1,34 @@
+{
+  "name": "Minimal White",
+  "author": "Simple Browser",
+  "group": "Minimal",
+  "mode": "light",
+  "colors": {
+    "window": "#ffffff",
+    "surface": "#ffffff",
+    "input": "#f6f6f6",
+    "text": "#111111",
+    "muted": "#8a8a8a",
+    "accent": "#111111",
+    "accent_text": "#ffffff",
+    "border": "#eeeeee",
+    "link": "#111111",
+    "toolbar": "#ffffff",
+    "tab_active": "#f6f6f6",
+    "tab_inactive": "#ffffff",
+    "selection": "#7c7c7c",
+    "danger": "#d93a49"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 0,
+  "icon_style": "thin",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Minimal White"
+  },
+  "qss": "style.qss"
+}

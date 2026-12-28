@@ -1,0 +1,33 @@
+{
+  "name": "Ocean",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#0b1d2e",
+    "surface": "#10293f",
+    "input": "#143450",
+    "text": "#e1f0ff",
+    "muted": "#7fa6c8",
+    "accent": "#38bdf8",
+    "accent_text": "#04131f",
+    "border": "#1d4466",
+    "link": "#6acefa",
+    "toolbar": "#10293f",
+    "tab_active": "#143450",
+    "tab_inactive": "#0b1d2e",
+    "selection": "#24759d",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 8,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Ocean"
+  }
+}

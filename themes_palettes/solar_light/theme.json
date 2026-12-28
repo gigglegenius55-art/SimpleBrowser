@@ -1,0 +1,33 @@
+{
+  "name": "Solarized Light",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "light",
+  "colors": {
+    "window": "#fdf6e3",
+    "surface": "#eee8d5",
+    "input": "#fdf6e3",
+    "text": "#586e75",
+    "muted": "#93a1a1",
+    "accent": "#268bd2",
+    "accent_text": "#fdf6e3",
+    "border": "#d9d2bc",
+    "link": "#268bd2",
+    "toolbar": "#eee8d5",
+    "tab_active": "#fdf6e3",
+    "tab_inactive": "#fdf6e3",
+    "selection": "#87bbda",
+    "danger": "#d93a49"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 5,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Solarized Light"
+  }
+}

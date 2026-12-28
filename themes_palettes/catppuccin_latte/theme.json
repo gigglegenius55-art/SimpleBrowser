@@ -1,0 +1,33 @@
+{
+  "name": "Catppuccin Latte",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "light",
+  "colors": {
+    "window": "#eff1f5",
+    "surface": "#e6e9ef",
+    "input": "#ffffff",
+    "text": "#4c4f69",
+    "muted": "#6c6f85",
+    "accent": "#8839ef",
+    "accent_text": "#ffffff",
+    "border": "#ccd0da",
+    "link": "#8839ef",
+    "toolbar": "#e6e9ef",
+    "tab_active": "#ffffff",
+    "tab_inactive": "#eff1f5",
+    "selection": "#b68cf2",
+    "danger": "#d93a49"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 8,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Catppuccin Latte"
+  }
+}

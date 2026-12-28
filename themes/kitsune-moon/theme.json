@@ -1,0 +1,41 @@
+{
+  "name": "Kitsune Moon",
+  "author": "Simple Browser (original artwork)",
+  "mode": "dark",
+  "colors": {
+    "window": "#07101c",
+    "surface": "#0e1b2c",
+    "input": "#122338",
+    "text": "#eaf2f7",
+    "muted": "#8aa3b4",
+    "accent": "#f2b84b",
+    "accent_text": "#1a1205",
+    "border": "#1f3850",
+    "link": "#ffd47a",
+    "toolbar": "#0a1624",
+    "tab_active": "#16293f",
+    "tab_inactive": "#0c1827",
+    "selection": "#7a5c1e",
+    "danger": "#ff6b6b"
+  },
+  "radius": 8,
+  "wallpaper": "wallpaper.jpg",
+  "wallpaper_dim": 0.18,
+  "logo": "logo.svg",
+  "icons": {
+    "back": "icons/back.svg",
+    "forward": "icons/forward.svg",
+    "reload": "icons/reload.svg",
+    "home": "icons/home.svg",
+    "star": "icons/star.svg",
+    "star_on": "icons/star_on.svg",
+    "downloads": "icons/downloads.svg",
+    "new_tab": "icons/new_tab.svg"
+  },
+  "start_page": {
+    "title": "Kitsune Moon",
+    "subtitle": "Lanterns and quiet roads",
+    "show_clock": true
+  },
+  "dark_web": "off"
+}

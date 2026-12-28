@@ -1,0 +1,34 @@
+{
+  "name": "Retro Game Boy",
+  "author": "Simple Browser",
+  "group": "Retro",
+  "mode": "light",
+  "colors": {
+    "window": "#9bbc0f",
+    "surface": "#8bac0f",
+    "input": "#9bbc0f",
+    "text": "#0f380f",
+    "muted": "#306230",
+    "accent": "#0f380f",
+    "accent_text": "#9bbc0f",
+    "border": "#306230",
+    "link": "#0f380f",
+    "toolbar": "#8bac0f",
+    "tab_active": "#9bbc0f",
+    "tab_inactive": "#9bbc0f",
+    "selection": "#4e730f",
+    "danger": "#d93a49"
+  },
+  "font": {
+    "family": "Consolas",
+    "size": 10
+  },
+  "radius": 0,
+  "icon_style": "retro",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Retro Game Boy"
+  },
+  "qss": "style.qss"
+}

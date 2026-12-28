@@ -1,0 +1,33 @@
+{
+  "name": "GitHub Dark",
+  "author": "Simple Browser",
+  "group": "Standard",
+  "mode": "dark",
+  "colors": {
+    "window": "#0d1117",
+    "surface": "#161b22",
+    "input": "#010409",
+    "text": "#e6edf3",
+    "muted": "#8b949e",
+    "accent": "#2f81f7",
+    "accent_text": "#ffffff",
+    "border": "#30363d",
+    "link": "#63a0f9",
+    "toolbar": "#161b22",
+    "tab_active": "#010409",
+    "tab_inactive": "#0d1117",
+    "selection": "#204f92",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "GitHub Dark"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Thunder Violet",
+  "author": "Simple Browser (original artwork)",
+  "mode": "dark",
+  "colors": {
+    "window": "#0b0415",
+    "surface": "#170a2b",
+    "input": "#1e0e38",
+    "text": "#efe9ff",
+    "muted": "#a592cf",
+    "accent": "#9b5cff",
+    "accent_text": "#ffffff",
+    "border": "#35185f",
+    "link": "#c9a4ff",
+    "toolbar": "#0f0620",
+    "tab_active": "#26104a",
+    "tab_inactive": "#14082a",
+    "selection": "#5a2fa8",
+    "danger": "#ff5c8a"
+  },
+  "radius": 8,
+  "wallpaper": "wallpaper.jpg",
+  "wallpaper_dim": 0.2,
+  "logo": "logo.svg",
+  "icons": {
+    "back": "icons/back.svg",
+    "forward": "icons/forward.svg",
+    "reload": "icons/reload.svg",
+    "home": "icons/home.svg",
+    "star": "icons/star.svg",
+    "star_on": "icons/star_on.svg",
+    "downloads": "icons/downloads.svg",
+    "new_tab": "icons/new_tab.svg"
+  },
+  "start_page": {
+    "title": "Thunder Violet",
+    "subtitle": "Charged and ready",
+    "show_clock": true
+  },
+  "dark_web": "off"
+}

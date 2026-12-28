@@ -1,0 +1,12 @@
+{
+  "name": "Midnight Dark",
+  "author": "Simple Browser",
+  "mode": "dark",
+  "radius": 8,
+  "dark_web": "on",
+  "start_page": {
+    "title": "Midnight Dark",
+    "subtitle": "",
+    "show_clock": true
+  }
+}

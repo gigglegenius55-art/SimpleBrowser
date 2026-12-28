@@ -1,0 +1,33 @@
+{
+  "name": "Sepia Book",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "light",
+  "colors": {
+    "window": "#f1e7d0",
+    "surface": "#e8dcc0",
+    "input": "#f7efdc",
+    "text": "#4b3b27",
+    "muted": "#8d7a5c",
+    "accent": "#8b5a2b",
+    "accent_text": "#fff8ea",
+    "border": "#d3c3a0",
+    "link": "#8b5a2b",
+    "toolbar": "#e8dcc0",
+    "tab_active": "#f7efdc",
+    "tab_inactive": "#f1e7d0",
+    "selection": "#b99975",
+    "danger": "#d93a49"
+  },
+  "font": {
+    "family": "Georgia",
+    "size": 0
+  },
+  "radius": 4,
+  "icon_style": "thin",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Sepia Book"
+  }
+}

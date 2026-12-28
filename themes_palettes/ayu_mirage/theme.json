@@ -1,0 +1,33 @@
+{
+  "name": "Ayu Mirage",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#1f2430",
+    "surface": "#242936",
+    "input": "#191e2a",
+    "text": "#cbccc6",
+    "muted": "#707a8c",
+    "accent": "#ffcc66",
+    "accent_text": "#1f2430",
+    "border": "#333b4d",
+    "link": "#ffd98c",
+    "toolbar": "#242936",
+    "tab_active": "#191e2a",
+    "tab_inactive": "#1f2430",
+    "selection": "#9a804e",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Ayu Mirage"
+  }
+}

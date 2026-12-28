@@ -1,0 +1,5 @@
+/* Minimal Black: flat, no boxes */
+QPushButton, QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit { border: 0; border-bottom: 1px solid @border; border-radius: 0; }
+QToolButton, QToolButton:hover { border-color: transparent; }
+QTabBar::tab { border: 0; }
+QListWidget, QTreeWidget, QTableWidget, QAbstractScrollArea { border: 0; }

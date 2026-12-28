@@ -1,0 +1,12 @@
+{
+  "name": "Classic Light",
+  "author": "Simple Browser",
+  "mode": "light",
+  "radius": 8,
+  "dark_web": "off",
+  "start_page": {
+    "title": "Classic Light",
+    "subtitle": "",
+    "show_clock": true
+  }
+}

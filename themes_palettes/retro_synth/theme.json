@@ -1,0 +1,33 @@
+{
+  "name": "Retro Synthwave",
+  "author": "Simple Browser",
+  "group": "Retro",
+  "mode": "dark",
+  "colors": {
+    "window": "#1a0b2e",
+    "surface": "#241046",
+    "input": "#2b1450",
+    "text": "#f5e9ff",
+    "muted": "#a58bd0",
+    "accent": "#ff3cac",
+    "accent_text": "#1a0b2e",
+    "border": "#4b2a85",
+    "link": "#ff6dc1",
+    "toolbar": "#241046",
+    "tab_active": "#2b1450",
+    "tab_inactive": "#1a0b2e",
+    "selection": "#982673",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Trebuchet MS",
+    "size": 0
+  },
+  "radius": 4,
+  "icon_style": "retro",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Retro Synthwave"
+  }
+}

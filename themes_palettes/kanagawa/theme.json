@@ -1,0 +1,33 @@
+{
+  "name": "Kanagawa Wave",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#1f1f28",
+    "surface": "#2a2a37",
+    "input": "#16161d",
+    "text": "#dcd7ba",
+    "muted": "#9a957c",
+    "accent": "#7e9cd8",
+    "accent_text": "#1f1f28",
+    "border": "#363646",
+    "link": "#9eb5e2",
+    "toolbar": "#2a2a37",
+    "tab_active": "#16161d",
+    "tab_inactive": "#1f1f28",
+    "selection": "#536489",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Kanagawa Wave"
+  }
+}

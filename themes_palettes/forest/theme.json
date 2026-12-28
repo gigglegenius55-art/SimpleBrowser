@@ -1,0 +1,33 @@
+{
+  "name": "Forest",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#14201a",
+    "surface": "#1b2b22",
+    "input": "#20332a",
+    "text": "#dcebe0",
+    "muted": "#8fae9a",
+    "accent": "#4ade80",
+    "accent_text": "#0b140f",
+    "border": "#2c4538",
+    "link": "#77e6a0",
+    "toolbar": "#1b2b22",
+    "tab_active": "#20332a",
+    "tab_inactive": "#14201a",
+    "selection": "#328852",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 8,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Forest"
+  }
+}

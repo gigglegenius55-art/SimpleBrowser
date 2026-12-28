@@ -1,0 +1,33 @@
+{
+  "name": "Monokai Pro",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#2d2a2e",
+    "surface": "#363338",
+    "input": "#221f22",
+    "text": "#fcfcfa",
+    "muted": "#939293",
+    "accent": "#ffd866",
+    "accent_text": "#221f22",
+    "border": "#4a464c",
+    "link": "#ffe28c",
+    "toolbar": "#363338",
+    "tab_active": "#221f22",
+    "tab_inactive": "#2d2a2e",
+    "selection": "#a08a4d",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "bold",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Monokai Pro"
+  }
+}

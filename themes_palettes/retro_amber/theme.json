@@ -1,0 +1,33 @@
+{
+  "name": "Retro Terminal Amber",
+  "author": "Simple Browser",
+  "group": "Retro",
+  "mode": "dark",
+  "colors": {
+    "window": "#140c00",
+    "surface": "#1d1100",
+    "input": "#140c00",
+    "text": "#ffb000",
+    "muted": "#a36f00",
+    "accent": "#ffb000",
+    "accent_text": "#140c00",
+    "border": "#7a5400",
+    "link": "#ffc440",
+    "toolbar": "#1d1100",
+    "tab_active": "#140c00",
+    "tab_inactive": "#140c00",
+    "selection": "#956600",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Consolas",
+    "size": 10
+  },
+  "radius": 0,
+  "icon_style": "retro",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Retro Terminal Amber"
+  }
+}

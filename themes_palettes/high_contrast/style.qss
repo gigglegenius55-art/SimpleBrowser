@@ -1,0 +1,3 @@
+/* High Contrast: thick borders */
+QPushButton, QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit, QListWidget { border: 2px solid @border; }
+QMenu { border: 2px solid @border; }

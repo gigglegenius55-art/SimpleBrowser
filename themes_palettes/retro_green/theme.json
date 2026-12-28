@@ -1,0 +1,33 @@
+{
+  "name": "Retro Terminal Green",
+  "author": "Simple Browser",
+  "group": "Retro",
+  "mode": "dark",
+  "colors": {
+    "window": "#000000",
+    "surface": "#031203",
+    "input": "#000000",
+    "text": "#33ff33",
+    "muted": "#1f9e1f",
+    "accent": "#33ff33",
+    "accent_text": "#000000",
+    "border": "#1f9e1f",
+    "link": "#66ff66",
+    "toolbar": "#031203",
+    "tab_active": "#000000",
+    "tab_inactive": "#000000",
+    "selection": "#1c8c1c",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Consolas",
+    "size": 10
+  },
+  "radius": 0,
+  "icon_style": "retro",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Retro Terminal Green"
+  }
+}

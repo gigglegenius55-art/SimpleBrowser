@@ -1,0 +1,33 @@
+{
+  "name": "Catppuccin Mocha",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#1e1e2e",
+    "surface": "#24273a",
+    "input": "#313244",
+    "text": "#cdd6f4",
+    "muted": "#a6adc8",
+    "accent": "#cba6f7",
+    "accent_text": "#1e1e2e",
+    "border": "#45475a",
+    "link": "#d8bcf9",
+    "toolbar": "#24273a",
+    "tab_active": "#313244",
+    "tab_inactive": "#1e1e2e",
+    "selection": "#7d699d",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 8,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Catppuccin Mocha"
+  }
+}

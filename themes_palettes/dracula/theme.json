@@ -1,0 +1,33 @@
+{
+  "name": "Dracula",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#282a36",
+    "surface": "#313445",
+    "input": "#383b4e",
+    "text": "#f8f8f2",
+    "muted": "#a0a4c0",
+    "accent": "#bd93f9",
+    "accent_text": "#282a36",
+    "border": "#44475a",
+    "link": "#ceaefa",
+    "toolbar": "#313445",
+    "tab_active": "#383b4e",
+    "tab_inactive": "#282a36",
+    "selection": "#7a64a1",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Dracula"
+  }
+}

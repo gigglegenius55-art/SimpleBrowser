@@ -1,0 +1,33 @@
+{
+  "name": "Rose",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "light",
+  "colors": {
+    "window": "#fff1f4",
+    "surface": "#ffffff",
+    "input": "#fff8fa",
+    "text": "#4a1d2b",
+    "muted": "#a7677a",
+    "accent": "#e11d63",
+    "accent_text": "#ffffff",
+    "border": "#f6cdd8",
+    "link": "#e11d63",
+    "toolbar": "#ffffff",
+    "tab_active": "#fff8fa",
+    "tab_inactive": "#fff1f4",
+    "selection": "#ee7ca4",
+    "danger": "#d93a49"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 12,
+  "icon_style": "bold",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Rose"
+  }
+}

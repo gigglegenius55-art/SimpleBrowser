@@ -1,0 +1,33 @@
+{
+  "name": "Cyberpunk Neon",
+  "author": "Simple Browser",
+  "group": "Retro",
+  "mode": "dark",
+  "colors": {
+    "window": "#0b0c10",
+    "surface": "#14161f",
+    "input": "#1a1d29",
+    "text": "#f8f9fa",
+    "muted": "#8892b0",
+    "accent": "#ffe600",
+    "accent_text": "#0b0c10",
+    "border": "#00e5ff",
+    "link": "#ffec40",
+    "toolbar": "#14161f",
+    "tab_active": "#1a1d29",
+    "tab_inactive": "#0b0c10",
+    "selection": "#918407",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Consolas",
+    "size": 10
+  },
+  "radius": 2,
+  "icon_style": "retro",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Cyberpunk Neon"
+  }
+}

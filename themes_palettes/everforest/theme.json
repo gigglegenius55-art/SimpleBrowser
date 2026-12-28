@@ -1,0 +1,33 @@
+{
+  "name": "Everforest Dark",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#2b3339",
+    "surface": "#323c41",
+    "input": "#232a2e",
+    "text": "#d3c6aa",
+    "muted": "#859289",
+    "accent": "#a7c080",
+    "accent_text": "#232a2e",
+    "border": "#445055",
+    "link": "#bdd0a0",
+    "toolbar": "#323c41",
+    "tab_active": "#232a2e",
+    "tab_inactive": "#2b3339",
+    "selection": "#6f8160",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 6,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Everforest Dark"
+  }
+}

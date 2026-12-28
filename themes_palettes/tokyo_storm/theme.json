@@ -1,0 +1,33 @@
+{
+  "name": "Tokyo Night Storm",
+  "author": "Simple Browser",
+  "group": "Colourful",
+  "mode": "dark",
+  "colors": {
+    "window": "#24283b",
+    "surface": "#292e42",
+    "input": "#1f2335",
+    "text": "#c0caf5",
+    "muted": "#8994b8",
+    "accent": "#7dcfff",
+    "accent_text": "#1a1b26",
+    "border": "#3b4261",
+    "link": "#9edbff",
+    "toolbar": "#292e42",
+    "tab_active": "#1f2335",
+    "tab_inactive": "#24283b",
+    "selection": "#5584a7",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 7,
+  "icon_style": "line",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Tokyo Night Storm"
+  }
+}

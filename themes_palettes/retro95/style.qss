@@ -1,0 +1,9 @@
+/* Retro Windows 95: 3D bevels */
+QPushButton { border: 2px outset #e3e3e3; border-radius: 0; }
+QPushButton:pressed { border: 2px inset #a6a6a6; }
+QToolButton { border: 2px solid transparent; border-radius: 0; }
+QToolButton:hover { border: 2px outset #e3e3e3; background: @surface; }
+QToolButton:pressed, QToolButton:checked { border: 2px inset #a6a6a6; background: @surface; color: @text; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit { border: 2px inset #a6a6a6; border-radius: 0; }
+QTabBar::tab { border: 2px outset #e3e3e3; border-bottom: none; border-radius: 0; }
+QMenu { border: 2px outset #e3e3e3; }

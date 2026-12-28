@@ -1,0 +1,34 @@
+{
+  "name": "Crimson Noir",
+  "author": "Simple Browser",
+  "group": "Minimal",
+  "mode": "dark",
+  "colors": {
+    "window": "#0d0d10",
+    "surface": "#141418",
+    "input": "#1c1c22",
+    "text": "#f4f4f6",
+    "muted": "#8c8c99",
+    "accent": "#e11d48",
+    "accent_text": "#ffffff",
+    "border": "#27272e",
+    "link": "#e85676",
+    "toolbar": "#141418",
+    "tab_active": "#1c1c22",
+    "tab_inactive": "#0d0d10",
+    "selection": "#82162f",
+    "danger": "#e05561"
+  },
+  "font": {
+    "family": "Segoe UI",
+    "size": 0
+  },
+  "radius": 4,
+  "icon_style": "thin",
+  "dark_web": "off",
+  "start_page": {
+    "title": "Simple Browser",
+    "subtitle": "Crimson Noir"
+  },
+  "qss": "style.qss"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Neon Tokyo",
+  "author": "Simple Browser (original artwork)",
+  "mode": "dark",
+  "colors": {
+    "window": "#070412",
+    "surface": "#120b24",
+    "input": "#190f33",
+    "text": "#e9eaff",
+    "muted": "#8f8bb8",
+    "accent": "#ff2e88",
+    "accent_text": "#ffffff",
+    "border": "#2e1b57",
+    "link": "#35f2ff",
+    "toolbar": "#0b0618",
+    "tab_active": "#1d1040",
+    "tab_inactive": "#0f0824",
+    "selection": "#7a1a57",
+    "danger": "#ff5470"
+  },
+  "radius": 8,
+  "wallpaper": "wallpaper.jpg",
+  "wallpaper_dim": 0.22,
+  "logo": "logo.svg",
+  "icons": {
+    "back": "icons/back.svg",
+    "forward": "icons/forward.svg",
+    "reload": "icons/reload.svg",
+    "home": "icons/home.svg",
+    "star": "icons/star.svg",
+    "star_on": "icons/star_on.svg",
+    "downloads": "icons/downloads.svg",
+    "new_tab": "icons/new_tab.svg"
+  },
+  "start_page": {
+    "title": "Neon Tokyo",
+    "subtitle": "Rain on the city lights",
+    "show_clock": true
+  },
+  "dark_web": "off"
+}

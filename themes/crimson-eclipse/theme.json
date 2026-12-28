@@ -1,0 +1,41 @@
+{
+  "name": "Crimson Eclipse",
+  "author": "Simple Browser (original artwork)",
+  "mode": "dark",
+  "colors": {
+    "window": "#0d0407",
+    "surface": "#1a0a0f",
+    "input": "#230d14",
+    "text": "#f3e8e6",
+    "muted": "#b08f93",
+    "accent": "#d4213d",
+    "accent_text": "#ffffff",
+    "border": "#3d1620",
+    "link": "#ff6b81",
+    "toolbar": "#12060a",
+    "tab_active": "#2a0c14",
+    "tab_inactive": "#170709",
+    "selection": "#8a1d2f",
+    "danger": "#ff4d5e"
+  },
+  "radius": 8,
+  "wallpaper": "wallpaper.jpg",
+  "wallpaper_dim": 0.3,
+  "logo": "logo.svg",
+  "icons": {
+    "back": "icons/back.svg",
+    "forward": "icons/forward.svg",
+    "reload": "icons/reload.svg",
+    "home": "icons/home.svg",
+    "star": "icons/star.svg",
+    "star_on": "icons/star_on.svg",
+    "downloads": "icons/downloads.svg",
+    "new_tab": "icons/new_tab.svg"
+  },
+  "start_page": {
+    "title": "Crimson Eclipse",
+    "subtitle": "Quiet. Focused. In control.",
+    "show_clock": true
+  },
+  "dark_web": "off"
+}
