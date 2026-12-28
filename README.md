@@ -57,11 +57,25 @@ Measured on this Linux VM (Python `3.12.16`, Node.js `v22.x`) using [`benchmark.
 
 | Benchmark | Result |
 | :--- | :--- |
+| `litecrawl.py` (`933` local static HTML pages, 16 workers) | **`2.80 s`** wall (`333.7 pages/s`) · `2.32 s` CPU · **`1.04 MB` peak traced RAM** *(HTTP/1.1 keep-alive, no JS execution)* |
 | Ad-filter (`122,000` rules, `3,000` URLs) | `3,046.6 ms` build · `69.87 MB` peak traced RAM · **`0.00224 ms/req`** (`446,801 req/s`) |
 | `camerajs.py` injected payload | `7,471 B` raw · **`2,500 B` gzip** · zero canvas overhead in live pass-through |
 | Theme palette validation (`34` built-in palettes) | **`0.423 ms`** · 100% valid hex colours |
 
-Reproduce anytime:
+### Lightweight Headless Crawler (`litecrawl.py`)
+
+For static / light HTML pages that don't need Chromium or JavaScript execution, `litecrawl.py` uses pure Python stdlib with a persistent HTTP/1.1 keep-alive connection pool and streaming HTML parsing:
+
+```bash
+python3 litecrawl.py text  https://example.com
+python3 litecrawl.py links https://example.com
+python3 litecrawl.py crawl https://example.com --max-pages 500 --workers 16
+python3 litecrawl.py bench --pages 933 --workers 16
+```
+
+> **Honest note:** `litecrawl.py` intentionally skips JavaScript execution, CSS layout, and screenshots to keep RAM near ~1 MB for static HTML crawling. For JS-rendered apps, screenshots, media, calls, voice changing, and virtual camera, use the full `SimpleBrowser` desktop app (`browser.py`).
+
+Reproduce all benchmarks anytime:
 
 ```bash
 python3 benchmark.py

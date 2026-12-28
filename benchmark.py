@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 
 import adfilter
 import camerajs
+import litecrawl
 import themedata
 import voicejs
 
@@ -129,6 +130,7 @@ def main():
         "adfilter": bench_adfilter(),
         "camerajs": bench_camerajs(),
         "themes": bench_themes(),
+        "litecrawl_933": litecrawl.run_local_bench(page_count=933, workers=16),
     }
     print(json.dumps(report, indent=2))
 
