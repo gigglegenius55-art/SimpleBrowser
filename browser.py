@@ -1463,7 +1463,7 @@ class Browser(QMainWindow):
             self.statusBar().addPermanentWidget(self.session_lbl)
             self.update_session_label("ok", "", None, 0)
             self.statusBar().showMessage(f"{self.identity['name']}: history, cookies and cache are not saved when you close it", 10000)
-        elif tabs and self.prefs.value("restore_session", True, type=bool):
+        elif tabs and self.prefs.value("restore_session", True, type=bool) and not self.fresh_start_enabled():
             self.tabs.blockSignals(True)
             for t in tabs:
                 self.add_tab(None, pending=QUrl(t["u"]), title=t.get("t"), activate=False)
@@ -1806,7 +1806,22 @@ class Browser(QMainWindow):
         self.action(m, "End this session now", self.end_this_session)
         self.action(m, "End ALL anonymous sessions", self.end_all_sessions, "Ctrl+Shift+K")
         m.addSeparator()
+        self.fresh_start_act = self.action(
+            m, "Fresh start (clear history, bookmarks & tabs on close)",
+            self.toggle_fresh_start, None, True, self.fresh_start_enabled(),
+        )
         self.action(m, "Emergency wipe…", self.emergency_wipe, "Ctrl+Shift+Del")
+
+    def fresh_start_enabled(self):
+        return self.prefs.value("privacy/fresh_start", True, type=bool)
+
+    def toggle_fresh_start(self, on):
+        self.prefs.setValue("privacy/fresh_start", bool(on))
+        self.statusBar().showMessage(
+            "Fresh start ON: closing the browser clears history, bookmarks, cookies, cache & tabs."
+            if on else "Fresh start OFF: history, bookmarks & open tabs will be kept.",
+            5000,
+        )
 
     # ---- cooling
     # ── zoom ──────────────────────────────────────────────────────────────────
@@ -3184,7 +3199,9 @@ class Browser(QMainWindow):
             os.path.normcase(os.path.abspath(self.start_page_path()))
 
     def start_sites(self):
-        """Tiles for the start screen: your bookmarks first, then the sites you open most."""
+        """Tiles for the start screen: empty when Fresh Start is on, else bookmarks + most visited."""
+        if self.fresh_start_enabled():
+            return []
         sites, seen = [], set()
         for b in self.bookmarks.data[:8]:
             sites.append({"t": b.get("t") or b["u"], "u": b["u"]})
@@ -3758,10 +3775,13 @@ class Browser(QMainWindow):
         self.voice.stop(quiet=True)
         self.voice.cleanup()                                     # temporary speech files
         self.sessions.end_all("browser closed")                  # closing the main window ends every anonymous session
-        if self.sessions.clear_on_exit:                          # optional: no cookies / cache left behind
+        fresh = self.fresh_start_enabled()
+        if fresh or self.sessions.clear_on_exit:                 # clear cookies / cache (+ visited links in Fresh Start)
             try:
                 self.profile.cookieStore().deleteAllCookies()
                 self.profile.clearHttpCache()
+                if fresh:
+                    self.profile.clearAllVisitedLinks()
             except Exception:
                 pass
             t0 = time.time()
@@ -3770,7 +3790,18 @@ class Browser(QMainWindow):
                 time.sleep(0.01)
         if self in Browser.windows:
             Browser.windows.remove(self)
-        if not self.skip_session_save:
+        if fresh:
+            self.cookies.clear()
+            if hasattr(self, "cookie_objs"):
+                self.cookie_objs.clear()
+            self.monitor.clear()
+            self.history.data[:] = []
+            self.bookmarks.data[:] = []
+            self.session.data = {}
+            if hasattr(self, "closed"):
+                self.closed.clear()
+            self.session.save()
+        elif not self.skip_session_save:
             self.save_session()
         self.bookmarks.save()
         self.history.save()

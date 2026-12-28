@@ -33,6 +33,7 @@
 - **Privacy, Shields & Fast Downloads**
   - Built-in ad/tracker filtering (`adfilter.py`, `adhosts.py`, `contentfilter.py`) with EasyList / uBlock Origin / AdGuard syntax, cosmetic hiding, and redirect stripping.
   - Anonymous mode (`anondata.py`, `anonmode.py`), isolated incognito sessions (`sessions.py`), location privacy (`locationprivacy/`), timezone spoofing (`tzspoof.py`), and SOCKS5/Tor proxy gateway (`gateway.py`, `netproxy.py`).
+  - **Fresh Start mode (ON by default, toggleable in Privacy menu)**: closing the browser wipes history, bookmarks/favorites, closed tabs, session, cookies, cache, and visited links; reopening always starts on a clean search engine with no saved bookmarks, favorites, or restored tabs.
   - Multi-connection download engine (`fastdl.py`) with adaptive segment scaling and keep-alive reuse.
 - **Developer Tools Settings & Extensions Manager (`devtools.py`, `extensions.py`)**
   - Dedicated **Developer** menu (`Ctrl+Shift+I` / `F12` DevTools, `Ctrl+Shift+X` Extensions Manager, `Ctrl+F5` hard reload).
