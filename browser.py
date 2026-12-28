@@ -107,6 +107,11 @@ import countries
 import ytblock
 import sessions
 import voice
+import devtools
+import extensions
+if _early_settings.value("devtools/remote_debugging", False, type=bool):
+    _dbg_port = max(1024, min(65535, int(_early_settings.value("devtools/remote_port", 9222) or 9222)))
+    os.environ["QTWEBENGINE_REMOTE_DEBUGGING"] = str(_dbg_port)
 
 # ── suppress harmless Chromium DevTools connection-reset noise ────────────────
 import sys as _sys, threading as _threading
@@ -1444,6 +1449,8 @@ class Browser(QMainWindow):
         self.downloads.make_headers = self.make_headers
         self.probed.connect(self.on_probed)
 
+        self.ext_store = extensions.ExtensionStore(os.path.join(DATA_DIR, "extensions"))
+        self.reload_extensions()
         self.build_menus()
         self.build_feature_menus()
 
@@ -1904,11 +1911,117 @@ class Browser(QMainWindow):
         if not v: return
         self.add_tab("view-source:" + v.url().toString())
 
-    def open_devtools(self):
+    def devtools_config(self):
+        return devtools.clean_devtools_config({
+            "enabled": self.prefs.value("devtools/enabled", True, type=bool),
+            "mode": self.prefs.value("devtools/mode", "tab"),
+            "remote_debugging": self.prefs.value("devtools/remote_debugging", False, type=bool),
+            "remote_port": self.prefs.value("devtools/remote_port", 9222, type=int),
+            "js_enabled": self.prefs.value("devtools/js_enabled", True, type=bool),
+        })
+
+    def save_devtools_config(self, cfg):
+        c = devtools.clean_devtools_config(cfg)
+        self.prefs.setValue("devtools/enabled", c["enabled"])
+        self.prefs.setValue("devtools/mode", c["mode"])
+        self.prefs.setValue("devtools/remote_debugging", c["remote_debugging"])
+        self.prefs.setValue("devtools/remote_port", c["remote_port"])
+        self.prefs.setValue("devtools/js_enabled", c["js_enabled"])
+        try:
+            self.profile.settings().setAttribute(
+                QWebEngineSettings.WebAttribute.JavascriptEnabled, c["js_enabled"])
+        except Exception:
+            pass
+        self.statusBar().showMessage(
+            "Developer Tools settings saved" + (" (restart to apply remote debugging port)" if c["remote_debugging"] else ""),
+            5000,
+        )
+
+    def open_devtools_settings(self):
+        devtools.make_settings_dialog(self).exec()
+
+    def open_extensions(self):
+        extensions.make_manager_dialog(self).exec()
+
+    def reload_extensions(self):
+        """Rebuild QWebEngineScript entries on this profile for all enabled extensions."""
+        scripts = self.profile.scripts()
+        for existing in list(scripts.toList()):
+            if existing.name().startswith("sb_ext_"):
+                scripts.remove(existing)
+        for ext in self.ext_store.enabled_extensions():
+            code = extensions.build_injection_script(ext)
+            if not code:
+                continue
+            sc = QWebEngineScript()
+            sc.setName("sb_ext_" + ext["id"])
+            sc.setSourceCode(code)
+            run_at = (ext.get("scripts") or [{}])[0].get("run_at", "document_idle")
+            if run_at == "document_start":
+                sc.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+            elif run_at == "document_end":
+                sc.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentReady)
+            else:
+                sc.setInjectionPoint(QWebEngineScript.InjectionPoint.Deferred)
+            sc.setWorldId(QWebEngineScript.ScriptWorldId.ApplicationWorld)
+            sc.setRunsOnSubFrames(False)
+            scripts.insert(sc)
+
+    def hard_reload(self):
         v = self.current_view()
-        if not v: return
+        if v:
+            v.page().triggerAction(QWebEnginePage.WebAction.ReloadAndBypassCache)
+
+    def open_devtools(self):
+        cfg = self.devtools_config()
+        if not cfg["enabled"]:
+            self.statusBar().showMessage("Developer Tools are disabled in Developer Tools settings.", 4000)
+            return
+        v = self.current_view()
+        if not v:
+            return
+        mode = cfg["mode"]
+        if mode == "window":
+            from PyQt6.QtWidgets import QMainWindow as _QMW
+            win = _QMW(self)
+            win.setWindowTitle("Developer Tools — " + (v.title() or v.url().host() or "Page"))
+            win.resize(1000, 680)
+            dv = QWebEngineView(win)
+            win.setCentralWidget(dv)
+            v.page().setDevToolsPage(dv.page())
+            win.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            win.show()
+            return
+        if mode in ("bottom", "right"):
+            from PyQt6.QtWidgets import QDockWidget as _QDock
+            area = Qt.DockWidgetArea.BottomDockWidgetArea if mode == "bottom" else Qt.DockWidgetArea.RightDockWidgetArea
+            dock = getattr(self, "_devtools_dock", None)
+            if dock is not None:
+                try:
+                    dock.close()
+                except RuntimeError:
+                    pass
+            dock = _QDock("Developer Tools", self)
+            dv = QWebEngineView(dock)
+            dock.setWidget(dv)
+            dock.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+            v.page().setDevToolsPage(dv.page())
+            self.addDockWidget(area, dock)
+            self._devtools_dock = dock
+            return
         dv = self.add_tab(None, title="DevTools")
         v.page().setDevToolsPage(dv.page())
+
+    def build_developer_menu(self, mb):
+        m = mb.addMenu("Developer")
+        self.action(m, "Open DevTools", self.open_devtools, "Ctrl+Shift+I")
+        self.action(m, "Developer Tools settings…", self.open_devtools_settings)
+        m.addSeparator()
+        self.action(m, "Extensions manager…", self.open_extensions, "Ctrl+Shift+X")
+        self.action(m, "Reload extensions", self.reload_extensions)
+        m.addSeparator()
+        self.action(m, "Hard reload (ignore cache)", self.hard_reload, "Ctrl+F5")
+        self.action(m, "View page source", self.view_source)
 
     def wheelEvent(self, event):
         if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
@@ -3054,6 +3167,7 @@ class Browser(QMainWindow):
         self.build_privacy_menu(mb)
         self.build_voice_menu(mb)
         self.build_cooling_menu(mb)
+        self.build_developer_menu(mb)
         self.theme_menu = self.menuBar().addMenu("Themes")
         self.rebuild_theme_menu()
         self.themes.listChanged.connect(lambda: QTimer.singleShot(0, self.rebuild_theme_menu))     # never while a menu item is running

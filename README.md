@@ -34,6 +34,11 @@
   - Built-in ad/tracker filtering (`adfilter.py`, `adhosts.py`, `contentfilter.py`) with EasyList / uBlock Origin / AdGuard syntax, cosmetic hiding, and redirect stripping.
   - Anonymous mode (`anondata.py`, `anonmode.py`), isolated incognito sessions (`sessions.py`), location privacy (`locationprivacy/`), timezone spoofing (`tzspoof.py`), and SOCKS5/Tor proxy gateway (`gateway.py`, `netproxy.py`).
   - Multi-connection download engine (`fastdl.py`) with adaptive segment scaling and keep-alive reuse.
+- **Developer Tools Settings & Extensions Manager (`devtools.py`, `extensions.py`)**
+  - Dedicated **Developer** menu (`Ctrl+Shift+I` / `F12` DevTools, `Ctrl+Shift+X` Extensions Manager, `Ctrl+F5` hard reload).
+  - **Developer Tools Settings**: enable/disable DevTools, choose default layout (**Tab**, **Separate Window**, **Bottom Dock**, or **Right Dock**), toggle JavaScript, and opt-in **Remote Debugging Port** (`QTWEBENGINE_REMOTE_DEBUGGING`, off by default for security).
+  - **Extensions Manager**: install **manifest content-script folders**, **`.zip` / `.sbext` archives** (with Zip-Slip path-traversal protection), **`.user.js` / `.js` userscripts**, and **`.css` user styles** with URL-match guards, enable/disable persistence, live reload, and remove.
+  - *Honest note:* binary Chrome Web Store (`.crx`) packages require Chrome's full proprietary extension APIs and are not supported in QtWebEngine.
 - **41 Themes & Custom Icon System**
   - Classic system look, **7 art themes** with wallpapers (`themes/`), and **31 palette themes** (`themes_palettes/`) including **12 newly added developer favorites**:
     - *Catppuccin Mocha*, *Catppuccin Latte*, *Tokyo Night*, *Tokyo Night Storm*, *One Dark Pro*, *GitHub Dark*, *Kanagawa Wave*, *Ayu Mirage*, *Everforest Dark*, *Cyberpunk Neon*, *Crimson Noir*, *Monokai Pro*.
