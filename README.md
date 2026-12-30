@@ -105,11 +105,13 @@ python3 benchmark.py
 
 ## Quick Start
 
-### Download Windows EXE (No Python needed)
+### Download Prebuilt Apps (No Python needed)
 
-1. Go to the [Latest Release](https://github.com/gigglegenius55-art/SimpleBrowser/releases/latest).
-2. Download **`SimpleBrowser-Windows-x64.zip`** (built automatically on `windows-latest` via GitHub Actions).
-3. Extract the zip folder and double-click **`SimpleBrowser.exe`**. Keep all files in that folder together.
+Go to the [Latest Release](https://github.com/gigglegenius55-art/SimpleBrowser/releases/latest) and download the archive for your OS *(built automatically via GitHub Actions)*:
+
+- **Windows (x64):** `SimpleBrowser-Windows-x64.zip` — extract the whole folder and double-click `SimpleBrowser.exe`.
+- **macOS (Apple Silicon):** `SimpleBrowser-macOS-arm64.tar.gz` — extract and open `SimpleBrowser.app` (on first launch, right-click → Open if Gatekeeper prompts for unsigned apps).
+- **Linux (x64):** `SimpleBrowser-Linux-x64.tar.gz` — extract and run `./SimpleBrowser/SimpleBrowser`.
 
 ### Run from source
 

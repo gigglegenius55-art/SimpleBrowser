@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Release Binaries
 
 on:
   push:
@@ -12,25 +12,18 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install PyQt6 PyQt6-WebEngine pyinstaller tzdata
-
       - name: Pre-compile Python bytecode
         run: python -m compileall -q -j 0 .
-
       - name: Build SimpleBrowser.exe with PyInstaller
         run: |
           python -m PyInstaller --noconfirm --noconsole --name SimpleBrowser `
@@ -38,30 +31,111 @@ jobs:
             --add-data "themes;themes" `
             --add-data "themes_palettes;themes_palettes" `
             browser.py
-
       - name: Bundle user themes folder
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "dist\SimpleBrowser\themes" | Out-Null
           Copy-Item -Force "themes\THEMES_README.txt" "dist\SimpleBrowser\themes\"
           Copy-Item -Recurse -Force "themes\_template" "dist\SimpleBrowser\themes\_template"
-
-      - name: Package SimpleBrowser-Windows-x64.zip
+      - name: Package Windows archive
         shell: pwsh
-        run: |
-          Compress-Archive -Path "dist\SimpleBrowser\*" -DestinationPath "SimpleBrowser-Windows-x64.zip" -Force
-
-      - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+        run: Compress-Archive -Path "dist\SimpleBrowser\*" -DestinationPath "SimpleBrowser-Windows-x64.zip" -Force
+      - uses: actions/upload-artifact@v4
         with:
           name: SimpleBrowser-Windows-x64
           path: SimpleBrowser-Windows-x64.zip
-
-      - name: Attach Windows EXE package to GitHub Release
+      - name: Attach Windows build to Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: SimpleBrowser-Windows-x64.zip
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install PyQt6 PyQt6-WebEngine pyinstaller tzdata
+      - name: Pre-compile Python bytecode
+        run: python3 -m compileall -q -j 0 .
+      - name: Build SimpleBrowser for macOS
+        run: |
+          python3 -m PyInstaller --noconfirm --windowed --name SimpleBrowser \
+            --collect-submodules locationprivacy \
+            --add-data "themes:themes" \
+            --add-data "themes_palettes:themes_palettes" \
+            browser.py
+      - name: Bundle user themes folder
+        run: |
+          mkdir -p dist/SimpleBrowser/themes
+          cp -f themes/THEMES_README.txt dist/SimpleBrowser/themes/
+          cp -rf themes/_template dist/SimpleBrowser/themes/_template
+      - name: Package macOS archive
+        run: |
+          if [ -d "dist/SimpleBrowser.app" ]; then
+            tar -czf SimpleBrowser-macOS-arm64.tar.gz -C dist SimpleBrowser.app SimpleBrowser
+          else
+            tar -czf SimpleBrowser-macOS-arm64.tar.gz -C dist SimpleBrowser
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleBrowser-macOS-arm64
+          path: SimpleBrowser-macOS-arm64.tar.gz
+      - name: Attach macOS build to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SimpleBrowser-macOS-arm64.tar.gz
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install PyQt6 PyQt6-WebEngine pyinstaller tzdata
+      - name: Pre-compile Python bytecode
+        run: python3 -m compileall -q -j 0 .
+      - name: Build SimpleBrowser for Linux
+        run: |
+          python3 -m PyInstaller --noconfirm --noconsole --name SimpleBrowser \
+            --collect-submodules locationprivacy \
+            --add-data "themes:themes" \
+            --add-data "themes_palettes:themes_palettes" \
+            browser.py
+      - name: Bundle user themes folder
+        run: |
+          mkdir -p dist/SimpleBrowser/themes
+          cp -f themes/THEMES_README.txt dist/SimpleBrowser/themes/
+          cp -rf themes/_template dist/SimpleBrowser/themes/_template
+      - name: Package Linux archive
+        run: tar -czf SimpleBrowser-Linux-x64.tar.gz -C dist SimpleBrowser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleBrowser-Linux-x64
+          path: SimpleBrowser-Linux-x64.tar.gz
+      - name: Attach Linux build to Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SimpleBrowser-Linux-x64.tar.gz
           generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
