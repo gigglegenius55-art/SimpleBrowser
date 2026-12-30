@@ -105,6 +105,12 @@ python3 benchmark.py
 
 ## Quick Start
 
+### Download Windows EXE (No Python needed)
+
+1. Go to the [Latest Release](https://github.com/gigglegenius55-art/SimpleBrowser/releases/latest).
+2. Download **`SimpleBrowser-Windows-x64.zip`** (built automatically on `windows-latest` via GitHub Actions).
+3. Extract the zip folder and double-click **`SimpleBrowser.exe`**. Keep all files in that folder together.
+
 ### Run from source
 
 ```bash
